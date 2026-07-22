@@ -1,0 +1,7 @@
+- [x] Настройка зависимостей (Room, Navigation, KSP)
+- [x] Создание слоя данных (Entity, DAO, Database, Repository)
+- [x] Создание ViewModel
+- [x] Реализация экрана списка заметок (NoteListScreen)
+- [x] Реализация экрана редактирования (NoteEditScreen)
+- [x] Настройка навигации в MainActivity
+- [x] Проверка работоспособности
