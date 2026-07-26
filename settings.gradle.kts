@@ -21,3 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Editor"
 include(":app")
+include(":gesing_app")
+project(":gesing_app").projectDir = file("../gesing/app")

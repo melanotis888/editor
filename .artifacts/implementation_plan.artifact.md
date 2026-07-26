@@ -1,64 +1,42 @@
-# План реализации — Приложение "Editor"
+# План реализации — Проект "Gesing" (Дизайн-конфигуратор)
 
-Создание простого текстового редактора с возможностью просмотра списка заметок, их редактирования, создания и удаления.
+Создание нового приложения для настройки дизайна виджетов и интерфейса.
 
-## Требуется подтверждение пользователя
+## Уточнения и вопросы
 
 > [!IMPORTANT]
-> Для хранения данных будет использоваться библиотека **Room**. Я также добавлю **Navigation** для переключения между экранами и **ViewModel** для управления состоянием.
+> Вы указали цвета: **красный, желтый, синий**. В цифровых экранах стандарт — **RGB (красный, зеленый, синий)**.
+> Я буду использовать RGB для ползунков, так как это стандарт Android, но могу подписать их как вам удобно.
+> Также я создам проект в новой папке `/home/marvel/AndroidStudioProjects/gesing`.
 
 ## Предлагаемые изменения
 
-### Конфигурация сборки
+### 1. Структура проекта
+- Создание новой директории `gesing`.
+- Копирование базовых файлов настроек (Gradle, Manifest) из проекта `editor`.
 
-#### [MODIFY] [libs.versions.toml](file:///home/marvel/AndroidStudioProjects/editor/gradle/libs.versions.toml)
-- Добавление зависимостей для Navigation и Room.
-- Обновление версий библиотек до стабильных.
+### 2. Слой данных (База данных)
+- **Сущность `DesignConfig`**: хранение размера шрифта, имени шрифта, ARGB значений для текста и фона.
+- **Room Database**: для сохранения настроек, чтобы они не сбрасывались.
 
-#### [MODIFY] [build.gradle.kts (app)](file:///home/marvel/AndroidStudioProjects/editor/app/build.gradle.kts)
-- Подключение плагинов Room (KSP) и необходимых библиотек.
+### 3. Контроллер (ViewModel)
+- Логика обновления настроек в реальном времени.
+- Чтение данных из БД и передача их на экраны.
 
----
+### 4. Интерфейс (Compose)
+- **Экран настроек (`SettingsScreen`)**:
+    - Ползунок (Slider) для размера шрифта (5-105).
+    - Выбор шрифта (Dropdown или ряд кнопок).
+    - Три ползунка для цвета текста (R, G, B).
+    - Три ползунка для цвета фона/изображения.
+- **Экран предпросмотра (`NoteListScreen`)**:
+    - Список "демо-заметок", который мгновенно меняет вид при изменении настроек в базе.
 
-### Слой данных (Data Layer)
-
-#### [NEW] [Note.kt](file:///home/marvel/AndroidStudioProjects/editor/app/src/main/java/com/example/editor/data/Note.kt)
-- Определение сущности `Note` (id, заголовок, содержание, время создания).
-
-#### [NEW] [NoteDao.kt](file:///home/marvel/AndroidStudioProjects/editor/app/src/main/java/com/example/editor/data/NoteDao.kt)
-- Описание функций для работы с БД (вставка, удаление, получение всех заметок).
-
-#### [NEW] [NoteDatabase.kt](file:///home/marvel/AndroidStudioProjects/editor/app/src/main/java/com/example/editor/data/NoteDatabase.kt)
-- Основной класс базы данных Room.
-
-#### [NEW] [NoteRepository.kt](file:///home/marvel/AndroidStudioProjects/editor/app/src/main/java/com/example/editor/data/NoteRepository.kt)
-- Слой абстракции для доступа к данным.
-
----
-
-### Пользовательский интерфейс (Compose)
-
-#### [NEW] [NoteViewModel.kt](file:///home/marvel/AndroidStudioProjects/editor/app/src/main/java/com/example/editor/ui/NoteViewModel.kt)
-- Логика приложения: хранение списка заметок, обработка нажатий на сохранение/удаление.
-
-#### [NEW] [NoteListScreen.kt](file:///home/marvel/AndroidStudioProjects/editor/app/src/main/java/com/example/editor/ui/NoteListScreen.kt)
-- Экран со списком всех заметок.
-- Кнопка "+" (Floating Action Button) для создания новой заметки.
-- Возможность удаления (иконка корзины).
-
-#### [NEW] [NoteEditScreen.kt](file:///home/marvel/AndroidStudioProjects/editor/app/src/main/java/com/example/editor/ui/NoteEditScreen.kt)
-- Экран для написания или редактирования заметки.
-- Поля для ввода заголовка и основного текста.
-- Кнопка "Сохранить".
-
-#### [MODIFY] [MainActivity.kt](file:///home/marvel/AndroidStudioProjects/editor/app/src/main/java/com/example/editor/MainActivity.kt)
-- Настройка навигации (маршруты между списком и редактором).
-- Инициализация базы данных.
+### 5. Архитектура
+`Экран Настроек -> ViewModel (Контроллер) -> Room DB -> ViewModel -> NoteListScreen`
 
 ## План проверки
-
-### Ручная проверка
-- Запуск на устройстве.
-- Создание заметки -> проверка, что она появилась в списке.
-- Редактирование существующей заметки -> проверка сохранения изменений.
-- Удаление заметки -> проверка, что она исчезла из списка.
+1. Запуск приложения.
+2. Изменение размера шрифта ползунком -> проверка на экране предпросмотра.
+3. Смена цветов -> проверка читаемости текста на выбранном фоне.
+4. Перезапуск приложения -> проверка, что настройки сохранились.
